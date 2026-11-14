@@ -1,0 +1,45 @@
+from dataclasses import dataclass
+
+from llm import Response
+
+
+@dataclass
+class Step:
+    """A single step in an agent's trajectory."""
+
+    thought: str = ""
+    action: dict | None = None
+    observation: str | None = None
+    answer: str | None = None
+    metadata: dict | None = None
+
+class Trajectory:
+    """Records agent execution as a sequence of runs.
+
+    Each run is a dict with keys "query" (str) and "steps" (list[Step]).
+    """
+
+    def __init__(self) -> None:
+        self.runs: list[dict] = []
+
+    def new_run(self, query: str) -> None:
+        """Register a new run with the given query."""
+        self.runs.append({"query": query, "steps": []})
+
+    def add_step(self, response: Response, observation: str | None = None) -> None:
+        """Record a step from a Response, optionally with a tool observation."""
+
+        #Add THOUGHT
+        step = Step(
+            thought=response.reasoning or "",
+            metadata=response.metadata,
+        )
+
+        #Add ACTION/OBSERVATION or ANSWER
+        if observation is not None:
+            step.action = response.tool_call
+            step.observation = observation
+        else:
+            step.answer = response.content
+
+        self.runs[-1]["steps"].append(step)
