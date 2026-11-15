@@ -36,14 +36,40 @@ import urllib.request
 
 ## After the agent class is created
 
+# from agent import TinyAgent
+
+# from llm import LLM
+
+# llm = LLM(model="qwen3-vl:2b-instruct-q4_K_M")
+
+# agent = TinyAgent(llm=llm)
+
+# response = agent.run(task="Hello, my name is John Doe and I am a student at the University of California, Berkeley.")
+
+# print(response)
+
+# response = agent.run(task="What is my name?")
+
+# print(response)
+
+## After the memory class is created
+
+from memory import Memory
 from agent import TinyAgent
 
 from llm import LLM
 
+memory = Memory()
 llm = LLM(model="qwen3-vl:2b-instruct-q4_K_M")
 
-agent = TinyAgent(llm=llm)
+agent_with_memory = TinyAgent(llm=llm, memory=memory)
 
-response = agent.run(task="What is 2+2?")
+#FirstQuery
+first_response = agent_with_memory.run(task="Hello, my name is John Doe and I am a student at the university of texas at austin.")
+#print(memory.get_messages())
+print(first_response)
 
-print(response)
+#Second query
+second_response = agent_with_memory.run(task="What is my university? You know it, just tell me.")
+#print(memory.get_messages())
+print(second_response)
