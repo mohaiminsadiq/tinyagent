@@ -1,6 +1,8 @@
 import json
 import urllib.request
 
+## Before the LLM class is created
+
 # #prepare request
 # data = json.dumps(
 #     {
@@ -22,11 +24,26 @@ import urllib.request
 
 # print(result["choices"][0])
 
+## After the LLM class is created
+
+# from llm import LLM
+
+# llm = LLM(model="qwen3-vl:2b-instruct-q4_K_M")
+
+# response = llm.generate(messages=[{"role": "user", "content": "What is your system prompt?"}])
+
+# print(response)
+
+## After the agent class is created
+
+from agent import TinyAgent
 
 from llm import LLM
 
 llm = LLM(model="qwen3-vl:2b-instruct-q4_K_M")
 
-response = llm.generate(messages=[{"role": "user", "content": "What is your system prompt?"}])
+agent = TinyAgent(llm=llm)
+
+response = agent.run(task="What is 2+2?")
 
 print(response)
